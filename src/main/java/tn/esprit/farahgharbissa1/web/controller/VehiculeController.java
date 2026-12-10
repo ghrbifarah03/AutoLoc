@@ -4,11 +4,16 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.farahgharbissa1.Domain.CategorieVehicule;
 import tn.esprit.farahgharbissa1.Domain.Vehicule;
 import tn.esprit.farahgharbissa1.Services.IVehiculeServices;
 import tn.esprit.farahgharbissa1.web.dto.VehiculeDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeRequestDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResponseDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResumeDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,12 +29,6 @@ public class VehiculeController {
         return iVehiculeServices.addVehicule(vehicule);
     }
 
-    @Operation(summary = "Lister : Véhicule")
-    @ApiResponse(responseCode = "200", description = "Liste retournée")
-    @GetMapping("{id}")
-    VehiculeDTO afficherVehicule(@PathVariable Long id){
-        return iVehiculeServices.getVehicule(id);
-    }
 
 
     @Operation(summary = "Modifier : Véhicule")
@@ -75,10 +74,7 @@ public class VehiculeController {
         return iVehiculeServices.addVehiculeAndAssignToAgence(vehicule,idAgence);
     }
 
-    @PostMapping("addDTO")
-    VehiculeDTO createVehicule(@RequestBody VehiculeDTO dto){
-        return iVehiculeServices.addVehicule(dto);
-    }
+
 
     @GetMapping("listbycategorie/{categorie}")
     List<Vehicule> afficherVehicules(@PathVariable CategorieVehicule categorie ){
@@ -88,6 +84,21 @@ public class VehiculeController {
     @GetMapping("listbycategorieAndTarif/{categorie}/{min}/{max}")
     List<Vehicule> afficherVehiculesParCatEtTarif(@PathVariable CategorieVehicule categorie, @PathVariable BigDecimal min, @PathVariable BigDecimal max)
     {return  iVehiculeServices.getVehiculeParCatAndTarif(categorie, min,max);}
+    @GetMapping("listVehiculesRéservées/{Email}")
+    List<Vehicule> afficherVehiculesRéservées(@PathVariable String Email)
+    {return  iVehiculeServices.afficherVehiculesRéservées(Email);}
+
+    //ATELIER
+    @GetMapping
+    public List<VehiculeResumeDTO> findAll() { return iVehiculeServices.findAll(); }
+    @GetMapping("/{id}")
+    public VehiculeResponseDTO findById(@PathVariable Long id) {  return iVehiculeServices.findById(id); }
+    @PostMapping
+    public ResponseEntity<VehiculeResponseDTO> create(@RequestBody VehiculeRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(iVehiculeServices.create(dto));
+    }
+
+
 }
 
 

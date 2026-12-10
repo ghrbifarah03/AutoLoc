@@ -14,7 +14,10 @@ import tn.esprit.farahgharbissa1.Repository.IAgenceRepository;
 import tn.esprit.farahgharbissa1.Repository.IEquipementRepository;
 import tn.esprit.farahgharbissa1.Repository.IVehiculeRepository;
 import tn.esprit.farahgharbissa1.Services.IVehiculeServices;
-import tn.esprit.farahgharbissa1.web.dto.VehiculeDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeRequestDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResponseDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResumeDTO;
+import tn.esprit.farahgharbissa1.web.exception.ResourceNotFoundException;
 import tn.esprit.farahgharbissa1.web.mapper.VehiculeMapper;
 
 import java.math.BigDecimal;
@@ -27,7 +30,6 @@ public class VehiculeServices implements IVehiculeServices {
     private final IAgenceRepository iAgenceRepo;
     private final IEquipementRepository iEquipementRepo;
     private final VehiculeMapper VehiculeMapper;
-    private final VehiculeMapper vehiculeMapper;
 
     @Override
      public Vehicule addVehicule(Vehicule vehicule) {
@@ -40,21 +42,7 @@ public class VehiculeServices implements IVehiculeServices {
 //        return iVehiculRepo.findById(id).orElseThrow(()-> new EntityNotFoundException("vehicule not found"));
 //    }
 
-    @Override
-    public VehiculeDTO getVehicule(Long id) {
-        Vehicule vehicule = iVehiculRepo.findById(id).orElseThrow(()-> new EntityNotFoundException("vehicule not found"));
-       // return toDTO(vehicule); // hedhi kenet tji mel interface Ivehicule
-        return VehiculeMapper.toDto(vehicule); // je dois injecter vehiculeMapper en haut howa bch yjibha mel base entity ena nrodha dto
-    }
 
-    @Override
-    public VehiculeDTO addVehicule(VehiculeDTO dto) {
-        Agence agence = iAgenceRepo.findByNom(dto.getNomAgence()).orElseThrow(()-> new EntityNotFoundException("Agence not found"));
-        Vehicule vehicule = vehiculeMapper.toEntity(dto);
-        vehicule.setAgence(agence);
-        return vehiculeMapper.toDto(iVehiculRepo.save(vehicule));
-
-    }
 
     @Override
      public Vehicule updateVehicule(Long id, Vehicule vehicule) {
@@ -115,7 +103,7 @@ public class VehiculeServices implements IVehiculeServices {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
         Agence agence = iAgenceRepo.findById(idAgence).orElseThrow(()-> new EntityNotFoundException("Agency not found"));
         vehicule.setAgence(agence);
@@ -146,6 +134,8 @@ public class VehiculeServices implements IVehiculeServices {
         log.info("Alerte planifiée!");
     }
 
+
+
 //    @Override
 //    public VehiculeDTO toDTO(Vehicule vehicule) {
 //        VehiculeDTO vehiculeDTO = new VehiculeDTO();
@@ -160,4 +150,29 @@ public class VehiculeServices implements IVehiculeServices {
 //        }
 //        return vehiculeDTO;
 //    }
+
+    //ATELIER
+    @Override
+    @Transactional(readOnly = true)
+    public VehiculeResponseDTO findById(Long id) {
+        Vehicule vehicule = iVehiculRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable : " + id));
+        return VehiculeMapper.toDto(vehicule);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeResumeDTO> findAll() {
+        return VehiculeMapper.toResumeDtoList(iVehiculRepo.findAll());
+    }
+
+    @Override
+    @Transactional
+    public VehiculeResponseDTO create(VehiculeRequestDTO dto) {
+        Vehicule vehicule = VehiculeMapper.toEntity(dto);
+        Agence agence = iAgenceRepo.findById(dto.agenceId())
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : " + dto.agenceId()));
+        vehicule.setAgence(agence);
+        return VehiculeMapper.toDto(iVehiculRepo.save(vehicule));
+    }
 }

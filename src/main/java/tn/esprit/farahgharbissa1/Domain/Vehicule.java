@@ -34,6 +34,7 @@ public class Vehicule {
     Agence agence;
     //@JsonManagedReference
     @ManyToMany(cascade = CascadeType.PERSIST)
+    @Builder.Default
     Set<Equipement> equipements = new HashSet<>();
     @OneToMany(mappedBy = "vehicule")
     Set<Reservation> reservations;

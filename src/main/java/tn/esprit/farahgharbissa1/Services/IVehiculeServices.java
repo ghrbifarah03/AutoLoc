@@ -3,6 +3,9 @@ package tn.esprit.farahgharbissa1.Services;
 import tn.esprit.farahgharbissa1.Domain.CategorieVehicule;
 import tn.esprit.farahgharbissa1.Domain.Vehicule;
 import tn.esprit.farahgharbissa1.web.dto.VehiculeDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeRequestDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResponseDTO;
+import tn.esprit.farahgharbissa1.web.dto.VehiculeResumeDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,8 +21,6 @@ public interface IVehiculeServices {
     Vehicule unassignToEquipement(Long idVehicule, Long idEquipement);
     Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
 
-    VehiculeDTO getVehicule(Long id);
-    VehiculeDTO addVehicule(VehiculeDTO dto);
     //VehiculeDTO toDTO(Vehicule vehicule); madech naamel conversion b yedi walet auto bel mapper
 
 
@@ -32,4 +33,9 @@ public interface IVehiculeServices {
 
     //Plannification
     void Alert();
+
+    //ATELIER
+    VehiculeResponseDTO findById(Long id);
+    List<VehiculeResumeDTO> findAll();
+    VehiculeResponseDTO create(VehiculeRequestDTO dto);
 }
