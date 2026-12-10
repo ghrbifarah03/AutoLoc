@@ -2,8 +2,10 @@ package tn.esprit.farahgharbissa1.Services.Impls;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.farahgharbissa1.Domain.Agence;
 import tn.esprit.farahgharbissa1.Domain.CategorieVehicule;
 import tn.esprit.farahgharbissa1.Domain.Equipement;
@@ -17,6 +19,7 @@ import tn.esprit.farahgharbissa1.web.mapper.VehiculeMapper;
 
 import java.math.BigDecimal;
 import java.util.List;
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VehiculeServices implements IVehiculeServices {
@@ -112,6 +115,7 @@ public class VehiculeServices implements IVehiculeServices {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
         Agence agence = iAgenceRepo.findById(idAgence).orElseThrow(()-> new EntityNotFoundException("Agency not found"));
         vehicule.setAgence(agence);
