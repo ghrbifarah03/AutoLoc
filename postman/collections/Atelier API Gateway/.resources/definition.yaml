@@ -1,0 +1,6 @@
+$kind: collection
+description: Tests des endpoints de Campus Life via l'API Gateway (port 8095).
+variables:
+  baseUrl: http://localhost:8095
+  eventId: "1"
+  registrationId: "1"

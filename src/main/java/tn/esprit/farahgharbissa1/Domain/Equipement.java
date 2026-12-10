@@ -1,10 +1,11 @@
 package tn.esprit.farahgharbissa1.Domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.util.List;
+
 import java.util.Set;
 
 @Entity
@@ -18,8 +19,9 @@ import java.util.Set;
 public class Equipement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long idEquipement;
+    Long idEquipement;
     String libelle;
+    //@JsonBackReference// ki yabda aandek deux back refrence twali thotelhom esm
     @ManyToMany(mappedBy = "equipements")
     Set<Vehicule> vehicules;
 

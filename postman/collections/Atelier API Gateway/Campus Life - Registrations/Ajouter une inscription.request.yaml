@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/registrations/add/{{eventId}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "studentId": 1,
+      "registrationDate": "2026-11-28T10:00:00",
+      "status": "CONFIRMED"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test("Inscription créée avec un id", function () { pm.expect(json.id).to.exist; });
+      pm.collectionVariables.set("registrationId", json.id);
+    language: text/javascript
+order: 1000

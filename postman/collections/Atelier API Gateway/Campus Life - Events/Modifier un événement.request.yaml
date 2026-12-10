@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/events/update/{{eventId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Conférence IA 2026 (modifiée)",
+      "description": "Conférence sur l'intelligence artificielle au campus",
+      "location": "Amphi A",
+      "category": "CONFERENCE",
+      "startDate": "2026-12-15T10:00:00",
+      "endDate": "2026-12-15T12:00:00",
+      "capacity": 150,
+      "status": "PUBLISHED",
+      "organizerId": "org-001",
+      "roomId": 1
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000
